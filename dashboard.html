@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerTrack Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .chart-section {
+            background: white;
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .pie-chart {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            margin: 25px auto;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .chart-legend p {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CareerTrack Dashboard</h1>
+
+    <h2>Job Application Overview</h2>
+
+    <!-- Statistics Cards -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Applications</h3>
+            <h1>{{ total }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Applied</h3>
+            <h1>{{ applied }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Interview</h3>
+            <h1>{{ interview }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Selected</h3>
+            <h1>{{ selected }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Rejected</h3>
+            <h1>{{ rejected }}</h1>
+        </div>
+
+    </div>
+
+
+    <!-- Pie Chart -->
+
+    <div class="chart-section">
+
+        <h2>Application Statistics</h2>
+
+        {% if total > 0 %}
+
+            {% set p1 = applied * 100 / total %}
+            {% set p2 = (applied + interview) * 100 / total %}
+            {% set p3 = (applied + interview + selected) * 100 / total %}
+
+            <div class="pie-chart"
+                 style="background: conic-gradient(
+                    #16a34a 0% {{ p1 }}%,
+                    #f59e0b {{ p1 }}% {{ p2 }}%,
+                    #7c3aed {{ p2 }}% {{ p3 }}%,
+                    #dc2626 {{ p3 }}% 100%
+                 );">
+            </div>
+
+        {% else %}
+
+            <p>No application data available yet.</p>
+
+        {% endif %}
+
+
+        <!-- Chart Labels -->
+
+        <div class="chart-legend">
+
+            <p>🟢 Applied: {{ applied }}</p>
+
+            <p>🟠 Interview: {{ interview }}</p>
+
+            <p>🟣 Selected: {{ selected }}</p>
+
+            <p>🔴 Rejected: {{ rejected }}</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <br>
+
+    <a href="/">Home</a>
+
+    <a href="/add">Add Application</a>
+
+    <a href="/view">View Applications</a>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerTrack - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div class="home-container">
+
+        <nav class="navbar">
+            <h2>CareerTrack</h2>
+            <div>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/view">Applications</a>
+                <a href="/reminders">Reminders</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <h1>Welcome to CareerTrack</h1>
+
+            <h2>Manage Your Job Applications Easily</h2>
+
+            <p>
+                Track your job and internship applications,
+                manage interview updates and monitor your
+                career progress in one place.
+            </p>
+
+            <div class="home-buttons">
+                <a href="/add">+ Add Application</a>
+                <a href="/dashboard">View Dashboard</a>
+                <a href="/reminders">Follow-up Reminders</a>
+            </div>
+        </section>
+
+        <section class="features">
+
+            <div class="feature-card">
+                <h3>📌 Add Applications</h3>
+                <p>Save your job and internship details.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📊 Track Progress</h3>
+                <p>Monitor Applied, Interview and Selected status.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>✏️ Manage Applications</h3>
+                <p>Edit, update and delete application records.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔔 Follow-up Reminders</h3>
+                <p>Track today's, upcoming and overdue follow-ups.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>CareerTrack | Job & Internship Application Tracker</p>
+            <p>Built using Python, Flask, HTML, CSS and SQLite</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

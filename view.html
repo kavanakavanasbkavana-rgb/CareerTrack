@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Applications - CareerTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <h1>My Job & Internship Applications</h1>
+
+    <form action="/view" method="GET">
+        <input type="text" name="search"
+               placeholder="Search company or role"
+               value="{{ search }}">
+
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="Applied" {% if status == 'Applied' %}selected{% endif %}>Applied</option>
+            <option value="Interview" {% if status == 'Interview' %}selected{% endif %}>Interview</option>
+            <option value="Selected" {% if status == 'Selected' %}selected{% endif %}>Selected</option>
+            <option value="Rejected" {% if status == 'Rejected' %}selected{% endif %}>Rejected</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Application Date</th>
+                <th>Status</th>
+                <th>Follow-up Date</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app[1] }}</td>
+                <td>{{ app[2] }}</td>
+                <td>{{ app[3] }}</td>
+                <td>{{ app[4] }}</td>
+                <td>{{ app[5] or 'Not Set' }}</td>
+                <td>{{ app[6] or 'No Notes' }}</td>
+
+                <td>
+                    <a href="/edit/{{ app[0] }}">Edit</a>
+                    |
+                    <a href="/delete/{{ app[0] }}"
+                       onclick="return confirm('Delete this application?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/">Home</a> |
+    <a href="/add">Add Application</a> |
+    <a href="/dashboard">Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Application - CareerTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <h1>Edit Application</h1>
+
+    <form action="/edit/{{ application[0] }}" method="POST">
+
+        <label>Company Name:</label><br>
+        <input type="text" name="company"
+               value="{{ application[1] }}" required><br><br>
+
+        <label>Job Role:</label><br>
+        <input type="text" name="role"
+               value="{{ application[2] }}" required><br><br>
+
+        <label>Application Date:</label><br>
+        <input type="date" name="date"
+               value="{{ application[3] }}" required><br><br>
+
+        <label>Status:</label><br>
+        <select name="status" required>
+            <option value="Applied" {% if application[4] == 'Applied' %}selected{% endif %}>Applied</option>
+            <option value="Interview" {% if application[4] == 'Interview' %}selected{% endif %}>Interview</option>
+            <option value="Selected" {% if application[4] == 'Selected' %}selected{% endif %}>Selected</option>
+            <option value="Rejected" {% if application[4] == 'Rejected' %}selected{% endif %}>Rejected</option>
+        </select><br><br>
+
+        <label>Follow-up Reminder Date:</label><br>
+        <input type="date" name="follow_up_date"
+               value="{{ application[5] or '' }}"><br><br>
+
+        <label>Notes:</label><br>
+        <textarea name="notes" rows="4"
+        placeholder="Enter your notes">{{ application[6] or '' }}</textarea>
+        <br><br>
+
+        <button type="submit">Update Application</button>
+
+    </form>
+
+    <br>
+    <a href="/view">Back to Applications</a>
+
+</body>
+</html>

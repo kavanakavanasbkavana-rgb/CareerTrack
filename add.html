@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Application - CareerTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <h1>Add Job / Internship Application</h1>
+
+    <form action="/add" method="POST">
+
+        <label>Company Name:</label><br>
+        <input type="text"
+               name="company"
+               placeholder="Enter company name"
+               required
+               maxlength="100"><br><br>
+
+        <label>Job Role:</label><br>
+        <input type="text"
+               name="role"
+               placeholder="Enter job role"
+               required
+               maxlength="100"><br><br>
+
+        <label>Application Date:</label><br>
+        <input type="date"
+               name="date"
+               required><br><br>
+
+        <label>Status:</label><br>
+        <select name="status" required>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+        </select><br><br>
+
+        <label>Follow-up Reminder Date:</label><br>
+        <input type="date"
+               name="follow_up_date"><br><br>
+
+        <label>Notes:</label><br>
+        <textarea name="notes"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Enter interview details or company information"></textarea>
+        <br><br>
+
+        <button type="submit">Save Application</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Home</a> |
+    <a href="/view">View Applications</a>
+
+</body>
+</html>

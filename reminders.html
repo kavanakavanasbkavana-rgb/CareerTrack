@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Follow-up Reminders - CareerTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        .reminder-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .reminder-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .summary-card h2 {
+            font-size: 30px;
+        }
+
+        .reminder-card {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .today {
+            border-left: 6px solid orange;
+        }
+
+        .upcoming {
+            border-left: 6px solid green;
+        }
+
+        .overdue {
+            border-left: 6px solid red;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .reminder-card a {
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="reminder-container">
+
+    <h1>🔔 Follow-up Reminders</h1>
+
+    <p>Manage your job application follow-up schedule.</p>
+
+    {% set overdue_count = applications | selectattr(5, 'lt', today) | list | length %}
+    {% set today_count = applications | selectattr(5, 'equalto', today) | list | length %}
+    {% set upcoming_count = applications | selectattr(5, 'gt', today) | list | length %}
+
+    <div class="reminder-summary">
+
+        <div class="summary-card">
+            <h3>Overdue</h3>
+            <h2>{{ overdue_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Today's Follow-ups</h3>
+            <h2>{{ today_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Upcoming</h3>
+            <h2>{{ upcoming_count }}</h2>
+        </div>
+
+    </div>
+
+    <h2>All Reminders</h2>
+
+    {% for app in applications %}
+
+        {% if app[5] < today %}
+            <div class="reminder-card overdue">
+                <h3>🔴 Overdue Follow-up</h3>
+
+        {% elif app[5] == today %}
+            <div class="reminder-card today">
+                <h3>🟠 Today's Follow-up</h3>
+
+        {% else %}
+            <div class="reminder-card upcoming">
+                <h3>🟢 Upcoming Follow-up</h3>
+        {% endif %}
+
+                <p><strong>Company:</strong> {{ app[1] }}</p>
+                <p><strong>Job Role:</strong> {{ app[2] }}</p>
+                <p><strong>Application Date:</strong> {{ app[3] }}</p>
+                <p><strong>Status:</strong> {{ app[4] }}</p>
+                <p><strong>Follow-up Date:</strong> {{ app[5] }}</p>
+
+                <a href="{{ url_for('edit', id=app[0]) }}">
+                    Edit Application
+                </a>
+
+            </div>
+
+    {% else %}
+
+        <div class="reminder-card empty">
+            <h3>No Follow-up Reminders</h3>
+            <p>Add a follow-up date to your applications.</p>
+        </div>
+
+    {% endfor %}
+
+    <div class="navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('view') }}">Applications</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('add') }}">Add Application</a>
+    </div>
+
+</div>
+
+</body>
+</html>
